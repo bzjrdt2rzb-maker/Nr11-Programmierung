@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Code-Arena</title>
+  <meta name="description" content="Code-Arena: Programmieren 1 (Java) spielend lernen. Minispiele zu Datentypen, Operatoren, Schleifen, Zahlensystemen, Arrays, Methoden, Objektorientierung, Vererbung, Exceptions und Git.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Code-Arena">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="code.css">
+</head>
+<body>
+  <!-- Symbole (24er-Raster, 2px Strich, currentColor) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12.2-7.4a1 1 0 0 0 0-1.8L8.5 3.7A1 1 0 0 0 7 4.6Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5.5v13l9-6.5Z"/><path d="M18 5v14"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c3 0 4.5 10 8 10H21M3 17h3.5c1.4 0 2.4-2.1 3.3-4.4M14.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-del" viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7Z"/><path d="m12 9 5 6M17 9l-5 6"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><path d="M4 12h3l2-5 4 10 2-5h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6Z"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5Z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/><path d="M8 7h7M8 10.5h5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h0a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></symbol>
+
+    <!-- Kapitel -->
+    <symbol id="c-basis" viewBox="0 0 24 24"><path d="M6 9.5h10v5a5 5 0 0 1-10 0Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-1 1.2 1 2 0 3.5M12.5 3.5c-1 1.2 1 2 0 3.5"/></symbol>
+    <symbol id="c-fluss" viewBox="0 0 24 24"><path d="M12 3 20 12l-8 9-8-9Z"/><path d="M12 8v5M12 16h.01" stroke-width="2.4"/></symbol>
+    <symbol id="c-algo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h2M7 12h2M7 15h2" /><path d="M12 9h5M12 12h5M12 15h3"/></symbol>
+    <symbol id="c-arrays" viewBox="0 0 24 24"><path d="M7 4H4v16h3M17 4h3v16h-3"/><rect x="7.5" y="9" width="3" height="6" rx="1"/><rect x="13.5" y="9" width="3" height="6" rx="1"/></symbol>
+    <symbol id="c-oop" viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+    <symbol id="c-erben" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="5" rx="1.5"/><rect x="2.5" y="16" width="8" height="5" rx="1.5"/><rect x="13.5" y="16" width="8" height="5" rx="1.5"/><path d="M12 8v4M6.5 16v-4h11v4"/></symbol>
+    <symbol id="c-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-11 6"/></symbol>
+
+    <!-- Minispiele -->
+    <symbol id="g-entwicklung" viewBox="0 0 24 24"><rect x="2.5" y="4" width="7" height="9" rx="1.5"/><rect x="14.5" y="11" width="7" height="9" rx="1.5"/><path d="M9.5 8.5h3a2 2 0 0 1 2 2v1"/><path d="m12.5 13 2 2.5 2-2.5" transform="translate(0 -2)"/><path d="M4.5 7h3M4.5 10h2M16.5 14h3M16.5 17h2"/></symbol>
+    <symbol id="g-datentypen" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><path d="M7 13.5 11 21H3Z"/><path d="m17 13 4 4-4 4-4-4Z"/></symbol>
+    <symbol id="g-namen" viewBox="0 0 24 24"><path d="M3 7h12l4 5-4 5H3Z"/><circle cx="7" cy="12" r="1.3" fill="currentColor"/><path d="M10 12h4"/></symbol>
+    <symbol id="g-parsing" viewBox="0 0 24 24"><path d="M3 7h6M3 12h6M3 17h6" stroke-dasharray="1.5 2"/><path d="M11 12h4M13 10l2 2-2 2"/><path d="M18 6v12M18 6l-1.5 1.5M16.5 18h3"/></symbol>
+    <symbol id="g-ausgabe" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m6.5 9.5 3 2.5-3 2.5M12 15h5"/></symbol>
+    <symbol id="g-schleifen" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+    <symbol id="g-kurzschluss" viewBox="0 0 24 24"><path d="M2 12h5l2-4 3 8 2-4h3"/><path d="M19 8v8M22 8v8" /></symbol>
+    <symbol id="g-typwandel" viewBox="0 0 24 24"><path d="M12 4v16M5 20h14"/><path d="M4 8h16"/><path d="M4 8 2 13a2.5 2.5 0 0 0 4 0ZM20 8l-2 5a2.5 2.5 0 0 0 4 0Z"/></symbol>
+    <symbol id="g-switch" viewBox="0 0 24 24"><path d="M3 12h5"/><path d="M8 12c3 0 4-6 8-6h5M8 12h13M8 12c3 0 4 6 8 6h5"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="g-binaer" viewBox="0 0 24 24"><rect x="2.5" y="7" width="5" height="10" rx="2"/><rect x="9.5" y="7" width="5" height="10" rx="2" fill="currentColor" fill-opacity=".5"/><rect x="16.5" y="7" width="5" height="10" rx="2"/><path d="M5 10v4M12 10v4M19 10v4" /></symbol>
+    <symbol id="g-hex" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3Z"/><path d="M9 9v6M9 12h3M12 9v6M14.5 9l3 6M17.5 9l-3 6" stroke-width="1.6"/></symbol>
+    <symbol id="g-restleiter" viewBox="0 0 24 24"><path d="M4 4h10M4 9h8M4 14h6M4 19h4"/><path d="M19 20V5M16.5 7.5 19 5l2.5 2.5"/></symbol>
+    <symbol id="g-komplex" viewBox="0 0 24 24"><path d="M3 20h18M4 3v17"/><path d="M5 18c6 0 9-4 14-14" /><path d="M5 18h14" stroke-dasharray="2 2.5"/><path d="M5 18 19 10" opacity=".6"/></symbol>
+    <symbol id="g-sprachen" viewBox="0 0 24 24"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M15 9h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-2a2 2 0 0 1-2-2"/><path d="M6 8.5 4.5 9.5 6 10.5M10.5 8.5 12 9.5l-1.5 1"/></symbol>
+    <symbol id="g-pap" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="2"/><path d="M12 6v2M12 8l4 3-4 3-4-3Z"/><path d="M12 14v2"/><rect x="8" y="16" width="8" height="5" rx="1"/></symbol>
+    <symbol id="g-arraylab" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="2"/><path d="M7.25 8v8M12 8v8M16.75 8v8"/><path d="M4.8 5h.01M9.6 5h.01M14.4 5h.01M19.2 5h.01" stroke-width="2.6"/></symbol>
+    <symbol id="g-referenz" viewBox="0 0 24 24"><rect x="2.5" y="3" width="6" height="5" rx="1.5"/><rect x="2.5" y="16" width="6" height="5" rx="1.5"/><rect x="14" y="8.5" width="8" height="7" rx="2"/><path d="M8.5 5.5c3 0 4 3 5.5 5M8.5 18.5c3 0 4-3 5.5-5"/></symbol>
+    <symbol id="g-arraylist" viewBox="0 0 24 24"><rect x="2.5" y="8" width="5" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5"/><rect x="16.5" y="8" width="5" height="8" rx="1.5" stroke-dasharray="2 2"/><path d="M19 10.5v3M17.5 12h3" stroke-width="1.5"/></symbol>
+    <symbol id="g-rekursion" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/></symbol>
+    <symbol id="g-suche" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M5 18v-3M8 18v-5M11 18V9M14 18v-6M17 18v-9M20 18v-4"/><circle cx="11" cy="5.5" r="2.5"/></symbol>
+    <symbol id="g-ueberladung" viewBox="0 0 24 24"><path d="M3 12h6"/><path d="M9 12c3 0 3-6 7-6h5M9 12c3 0 3 6 7 6h5"/><path d="M18 4l2 2-2 2M18 16l2 2-2 2"/></symbol>
+    <symbol id="g-klassenbau" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 8.5h18M3 14.5h18"/><path d="M6 11.5h7M6 17.5h9"/></symbol>
+    <symbol id="g-uml" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="7" rx="1.5"/><rect x="2.5" y="15" width="7" height="6.5" rx="1.5"/><rect x="14.5" y="15" width="7" height="6.5" rx="1.5"/><path d="M12 9.5v2.5L9.5 14.5 12 12l2.5 2.5"/><path d="M6 15v-1.5h12V15"/></symbol>
+    <symbol id="g-sichtbarkeit" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="g-static" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="6" rx="1.5"/><path d="M12 8.5V12M5 15.5V12h14v3.5"/><circle cx="5" cy="18" r="2.6"/><circle cx="12" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/></symbol>
+    <symbol id="g-poly" viewBox="0 0 24 24"><circle cx="7" cy="7" r="4"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7 13.5 11 20.5H3Z"/><path d="m17 13 4 4-4 4-4-4Z"/></symbol>
+    <symbol id="g-cast" viewBox="0 0 24 24"><path d="M7 3v13M3.5 12.5 7 16l3.5-3.5"/><path d="M17 21V8M13.5 11.5 17 8l3.5 3.5"/></symbol>
+    <symbol id="g-abstrakt" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5" stroke-dasharray="3 2.5"/><path d="M8 16 12 7l4 9M9.5 13h5"/></symbol>
+    <symbol id="g-exception" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z"/><path d="M12 9.5v5M12 17.5h.01" stroke-width="2.4"/></symbol>
+    <symbol id="g-fehler" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M9 4.5l1.5 2.5M15 4.5l-1.5 2.5M7 11H3M7 15H3M17 11h4M17 15h4"/></symbol>
+    <symbol id="g-gitflow" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7.2 12h2.6M14.2 12h2.6"/><path d="M12 9.8V6h5"/></symbol>
+    <symbol id="g-hashmap" viewBox="0 0 24 24"><rect x="2.5" y="4" width="7" height="4" rx="1"/><rect x="2.5" y="10" width="7" height="4" rx="1"/><rect x="2.5" y="16" width="7" height="4" rx="1"/><path d="M9.5 6h3l3 0M9.5 12h6M9.5 18h6"/><rect x="15.5" y="4" width="6" height="4" rx="2"/><rect x="15.5" y="10" width="6" height="4" rx="2"/><rect x="15.5" y="16" width="6" height="4" rx="2"/></symbol>
+    <symbol id="g-memo" viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="12" rx="2"/><rect x="13.5" y="7" width="8" height="12" rx="2"/><path d="M5 9h3M5 12h3M16 11h3M16 14h3"/></symbol>
+    <symbol id="g-fakt" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 12 2.5 2.5L14 10"/><path d="M16.5 9.5l3 3M19.5 9.5l-3 3" opacity=".7"/></symbol>
+  </svg>
+
+  <div class="sky" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <div id="floaters" class="floaters"></div>
+  </div>
+  <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+
+  <!-- ========== MENÜ ========== -->
+  <div id="menu" class="screen menu">
+    <nav class="topbar">
+      <a class="btn ghost small" href="https://bzjrdt2rzb-maker.github.io/Nr5-spielesammlung/"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Spielesammlung</span></a>
+      <div class="settings">
+        <button id="btnSound" class="btn ghost small" type="button" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg><span class="lbl">Ton an</span></button>
+        <button id="btnMotion" class="btn ghost small" type="button" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-motion"/></svg><span class="lbl">Animationen an</span></button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 240 132">
+          <defs>
+            <linearGradient id="lg-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2547"/><stop offset="1" stop-color="#0c1228"/></linearGradient>
+            <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+            <linearGradient id="lg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff5e3"/><stop offset="1" stop-color="#14a89a"/></linearGradient>
+            <linearGradient id="lg-c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3d1"/><stop offset="1" stop-color="#e0407e"/></linearGradient>
+          </defs>
+          <g class="lt l1">
+            <rect x="26" y="10" width="188" height="112" rx="16" fill="url(#lg-win)" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+            <rect x="26" y="10" width="188" height="24" rx="16" fill="#fff" fill-opacity=".06"/>
+            <circle cx="44" cy="22" r="4.5" fill="#ff7a8a"/><circle cx="58" cy="22" r="4.5" fill="#ffd166"/><circle cx="72" cy="22" r="4.5" fill="#5ee6a8"/>
+            <rect x="44" y="48" width="34" height="8" rx="4" fill="url(#lg-c)"/><rect x="84" y="48" width="56" height="8" rx="4" fill="#a5b4fc"/><rect x="146" y="48" width="18" height="8" rx="4" fill="#fff" fill-opacity=".35"/>
+            <rect x="60" y="66" width="24" height="8" rx="4" fill="url(#lg-b)"/><rect x="90" y="66" width="70" height="8" rx="4" fill="url(#lg-a)"/>
+            <rect x="60" y="84" width="46" height="8" rx="4" fill="#fff" fill-opacity=".35"/><rect x="112" y="84" width="30" height="8" rx="4" fill="url(#lg-b)"/>
+            <rect x="44" y="102" width="12" height="8" rx="4" fill="url(#lg-c)"/>
+          </g>
+          <g class="lt l2"><circle cx="206" cy="110" r="20" fill="url(#lg-a)"/><path d="m197 103-6 7 6 7M215 103l6 7-6 7M209 101l-6 18" fill="none" stroke="#3a1a00" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="lt l3"><circle cx="22" cy="40" r="14" fill="url(#lg-b)"/><path d="M16 40h12M22 34v12" stroke="#063" stroke-width="3.4" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+      <h1 class="title">Code<span>-Arena</span></h1>
+      <p class="lead">Programmieren 1 mit Java spielend lernen: <b id="gameCount">40</b> Minispiele zu allen Kapiteln der Vorlesung. Jede Aufgabe wird neu erzeugt, Fehler landen mit einem Merksatz in deiner Liste <b>„Zum Wiederholen“</b>.</p>
+      <div class="hero-actions">
+        <button class="btn primary big" type="button" data-mode="mix10"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Klausur-Mix starten</span></button>
+        <button class="btn ghost" type="button" data-mode="mix5"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><span>Schnelltest (5)</span></button>
+        <button class="btn ghost" type="button" data-mode="mixinf"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg><span>Endlos</span></button>
+      </div>
+      <p class="note center"><span id="bestMix"></span></p>
+    </header>
+
+    <main>
+      <section class="modes" aria-labelledby="h-train">
+        <h2 id="h-train" class="sec-title">Gezielt trainieren</h2>
+        <div class="mode-grid">
+          <button class="mode featured" type="button" data-mode="muss" style="--c1:#ffe08a;--c2:#f59e0b">
+            <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="m-name">Muss-können-Training</span>
+            <span class="m-sub">8 Aufgaben aus <b data-count-tag="muss">0</b> Spielen: Code-Ausgabe vorhersagen, Zahlensysteme, Arrays, Rekursion, Polymorphie, Exceptions</span>
+            <span class="best" data-best="muss"></span>
+          </button>
+          <button class="mode" type="button" data-mode="memo" style="--c1:#f0abfc;--c2:#9333ea">
+            <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-brain"/></svg></span>
+            <span class="m-name">Auswendiglern-Runde</span>
+            <span class="m-sub">8 Aufgaben aus <b data-count-tag="memo">0</b> Spielen: Begriffe, Syntax, Schlüsselwörter, Git-Befehle, Faktenchecks</span>
+            <span class="best" data-best="memo"></span>
+          </button>
+          <button class="mode" type="button" data-mode="mussinf" style="--c1:#fdba74;--c2:#c2410c">
+            <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg></span>
+            <span class="m-name">Muss-können endlos</span>
+            <span class="m-sub">so lange du willst, wird schwerer</span>
+            <span class="best" data-best="mussinf"></span>
+          </button>
+          <button class="mode" type="button" data-mode="memoinf" style="--c1:#a5b4fc;--c2:#6d43e0">
+            <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg></span>
+            <span class="m-name">Auswendiglernen endlos</span>
+            <span class="m-sub">so lange du willst</span>
+            <span class="best" data-best="memoinf"></span>
+          </button>
+        </div>
+        <p class="note">Spiele mit rotem <b class="must-inline">!</b> sind Aufgaben, die man in der Klausur selbst können muss: Code im Kopf ausführen, umrechnen, Fehler finden. Die anderen helfen beim Auswendiglernen von Begriffen, Regeln und Syntax.</p>
+      </section>
+
+      <div class="sec-head">
+        <h2 class="sec-title">Kapitel</h2>
+        <div class="seg" role="radiogroup" aria-label="Schwierigkeit beim einzelnen Üben">
+          <button type="button" role="radio" aria-checked="true" data-plevel="1">Leicht</button>
+          <button type="button" role="radio" aria-checked="false" data-plevel="2">Mittel</button>
+          <button type="button" role="radio" aria-checked="false" data-plevel="3">Schwer</button>
+        </div>
+      </div>
+      <p class="note">Kapitel spielen = 6 Aufgaben, die schwerer werden. Ein Minispiel antippen = einzeln üben auf der gewählten Schwierigkeit. Raten lohnt sich nicht: Bei Auswahlfragen hast du einen Versuch, bei Tafeln und Sortieraufgaben wenige, bei Zahlen drei. Danach wird die Lösung aufgedeckt und der Schritt zählt nicht.</p>
+      <div id="chapters" class="chapters"></div>
+
+      <div class="sec-head sk-head">
+        <h2 class="sec-title">Spickzettel</h2>
+      </div>
+      <p class="note">Alle Merkzettel zum Nachlesen, nach Kapiteln sortiert. Das ist der Stoff, den man auswendig können sollte.</p>
+      <div id="sheet" class="sheets"></div>
+    </main>
+
+    <footer class="foot">
+      <p>Inhalte: Vorlesung Programmieren 1 (DHBW Mannheim, WWI26AWIB, 2026), Java 25 mit <b>void main()</b> und <b>IO.println</b> wie in den Folien.</p>
+      <a href="https://bzjrdt2rzb-maker.github.io/Nr5-spielesammlung/">Zurück zur Spielesammlung</a>
+    </footer>
+  </div>
+
+  <!-- ========== SPIEL ========== -->
+  <div id="play" class="screen play" hidden>
+    <header class="hud">
+      <button id="btnHome" class="hbtn" type="button" aria-label="Zum Menü" title="Zum Menü"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+      <div class="hud-round">
+        <span class="hud-k">Aufgabe</span>
+        <strong id="roundNo" class="num">1 / 10</strong>
+      </div>
+      <div id="progress" class="progress" aria-hidden="true"></div>
+      <div class="hud-right">
+        <div class="chip-stat" title="Punkte"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><span id="score" class="num">0</span><span class="sr">Punkte</span></div>
+        <div class="chip-stat" title="Zeit für diese Aufgabe"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span id="tRound" class="num">00:00</span></div>
+        <button id="hudSound" class="hbtn" type="button" aria-label="Ton an oder aus" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="gcard" aria-labelledby="gName">
+        <div class="ghead">
+          <span id="gIcon"></span>
+          <div class="gtitle">
+            <span id="gChap" class="gchap"></span>
+            <h2 id="gName">Minispiel</h2>
+            <p id="gHow" class="ghow"></p>
+          </div>
+          <span id="gLevel" class="lvl" data-l="1">Leicht</span>
+        </div>
+        <div id="board" class="board"></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="actionbar">
+      <button id="btnTip" class="btn ghost" type="button"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><span>Merkzettel</span></button>
+      <button id="btnReroll" class="btn ghost" type="button"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg><span>Neue Aufgabe</span></button>
+      <button id="btnSkip" class="btn ghost" type="button"><svg class="i" aria-hidden="true"><use href="#i-skip"/></svg><span>Überspringen</span></button>
+    </footer>
+  </div>
+
+  <div id="overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Code-Arena">
+    <div id="ovBox" class="ov-box"></div>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script src="games/basis.js" defer></script>
+  <script src="games/fluss.js" defer></script>
+  <script src="games/algo.js" defer></script>
+  <script src="games/arrays.js" defer></script>
+  <script src="games/oop.js" defer></script>
+  <script src="games/erben.js" defer></script>
+  <script src="games/git.js" defer></script>
+  <script src="games/wissen.js" defer></script>
+  <script src="start.js" defer></script>
+</body>
+</html>

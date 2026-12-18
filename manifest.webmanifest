@@ -1,0 +1,10 @@
+{
+  "name": "Code-Arena: Programmieren 1",
+  "short_name": "Code-Arena",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#0b1628",
+  "lang": "de",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
