@@ -700,6 +700,7 @@
     $('#gName').textContent = g.name;
     $('#gHow').textContent = typeof g.how === 'function' ? g.how(level) : g.how;
     var lv = $('#gLevel'); lv.dataset.l = level; lv.textContent = ['', 'Leicht', 'Mittel', 'Schwer'][level];
+    syncCalc(g);
     var board = $('#board'); board.innerHTML = ''; board.className = 'board b-' + (g.kind || g.id);
     ctx.status('');
     run.t0 = Date.now();
@@ -871,6 +872,7 @@
 
   function toMenu() {
     if (ctx) ctx.destroy(); ctx = null; stopTick(); run = null;
+    toggleCalc(false);
     renderMenu();
     show('menu');
   }
@@ -956,6 +958,97 @@
     $$('[data-plevel]').forEach(function (b) { b.setAttribute('aria-checked', String(Number(b.dataset.plevel) === store.d.plevel)); });
   }
 
+  /* ---------- Taschenrechner für Umrechnungsaufgaben ---------- */
+  var calc = { expr: '', last: null };
+  function calcEval(src) {
+    var t = src.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/,/g, '.').replace(/mod/g, '%').replace(/div/g, '\\');
+    var toks = t.match(/\d+(?:\.\d+)?|\.\d+|[-+*/%\\^()]/g) || [], i = 0;
+    if (toks.join('') !== t.replace(/\s+/g, '')) throw new Error('syntax');
+    function peek() { return toks[i]; }
+    function atom() {
+      var k = toks[i++];
+      if (k === '(') { var v = sum(); if (toks[i++] !== ')') throw new Error('klammer'); return v; }
+      if (k === '-') return -atom();
+      if (k == null || isNaN(+k)) throw new Error('syntax');
+      return +k;
+    }
+    function pow() { var b = atom(); if (peek() === '^') { i++; return Math.pow(b, unary()); } return b; }
+    function unary() { return pow(); }
+    function prod() {
+      var v = unary();
+      while (/^[*/%\\]$/.test(peek() || '')) {
+        var op = toks[i++], r = unary();
+        if ((op === '/' || op === '%' || op === '\\') && r === 0) throw new Error('null');
+        v = op === '*' ? v * r : op === '/' ? v / r : op === '%' ? v - r * Math.floor(v / r) : Math.floor(v / r);
+      }
+      return v;
+    }
+    function sum() { var v = prod(); while (peek() === '+' || peek() === '-') { var op = toks[i++], r = prod(); v = op === '+' ? v + r : v - r; } return v; }
+    var v = sum();
+    if (i !== toks.length) throw new Error('syntax');
+    return v;
+  }
+  function calcFmt(v) {
+    if (!isFinite(v)) return 'Fehler';
+    var r = Math.round(v * 1e10) / 1e10;
+    return String(r).replace('.', ',').replace('-', '−');
+  }
+  function calcPaint(val) {
+    var box = $('#calc');
+    $('.calc-expr', box).textContent = calc.expr ? calc.expr.replace(/\*/g, '×') : '';
+    $('.calc-val', box).textContent = val != null ? val : (calc.expr ? calcPreview() : '0');
+  }
+  function calcPreview() { try { return calcFmt(calcEval(calc.expr)); } catch (e) { return '…'; } }
+  function calcKey(k) {
+    sfx.tap();
+    if (k === 'C') { calc.expr = ''; calc.last = null; return calcPaint(); }
+    if (k === 'del') { calc.expr = calc.expr.replace(/( (mod|div) |.)$/, ''); return calcPaint(); }
+    if (k === '=') {
+      if (!calc.expr) return;
+      var v;
+      try { v = calcEval(calc.expr); } catch (e) { return calcPaint(e.message === 'null' ? 'Teilen durch 0' : 'Ungültig'); }
+      calc.last = calcFmt(v).replace('−', '-');
+      $('.calc-expr', $('#calc')).textContent = calc.expr.replace(/\*/g, '×') + ' =';
+      $('.calc-val', $('#calc')).textContent = calcFmt(v);
+      calc.expr = '';
+      return;
+    }
+    var isOp = /^( mod | div |[+\-×÷^])$/.test(k);
+    if (!calc.expr && calc.last != null && isOp) calc.expr = calc.last;
+    calc.last = null;
+    calc.expr += k;
+    calcPaint();
+  }
+  function buildCalc() {
+    var keys = [['C', 'C', 'fn'], ['(', '(', 'fn'], [')', ')', 'fn'], ['⌫', 'del', 'fn'],
+      ['mod', ' mod ', 'op'], ['div', ' div ', 'op'], ['xʸ', '^', 'op'], ['÷', '÷', 'op'],
+      ['7', '7'], ['8', '8'], ['9', '9'], ['×', '×', 'op'],
+      ['4', '4'], ['5', '5'], ['6', '6'], ['−', '-', 'op'],
+      ['1', '1'], ['2', '2'], ['3', '3'], ['+', '+', 'op'],
+      ['0', '0', 'wide'], [',', ','], ['=', '=', 'eq']];
+    var host = $('#calc .calc-keys');
+    keys.forEach(function (k) {
+      var b = U.el('button', 'ckey' + (k[2] ? ' ' + k[2] : ''), U.esc(k[0])); b.type = 'button';
+      if (k[1] === 'del') b.setAttribute('aria-label', 'Löschen');
+      b.addEventListener('click', function () { calcKey(k[1]); });
+      host.appendChild(b);
+    });
+    $('#btnCalc').addEventListener('click', function () { toggleCalc(); });
+    $('[data-calc-close]').addEventListener('click', function () { toggleCalc(false); });
+    calcPaint();
+  }
+  function toggleCalc(on) {
+    var box = $('#calc'), b = $('#btnCalc');
+    if (on == null) on = box.hidden;
+    box.hidden = !on; b.setAttribute('aria-expanded', String(on)); b.classList.toggle('on', on);
+    if (on && innerWidth < 1100) setTimeout(function () { box.scrollIntoView({ block: 'nearest', behavior: store.d.reduce ? 'auto' : 'smooth' }); }, 30);
+  }
+  function syncCalc(g) {
+    var on = !!(g && g.calc);
+    $('#btnCalc').hidden = !on;
+    if (!on) toggleCalc(false);
+  }
+
   function showTip() {
     if (!run || !run.cur) return;
     var g = run.cur.g;
@@ -986,6 +1079,7 @@
     $('#btnSkip').addEventListener('click', function () { if (ctx && !ctx.isDone()) finishRound(true); });
     $('#btnReroll').addEventListener('click', function () { if (run && run.cur && ctx && !ctx.isDone()) { sfx.tap(); var m = ctx.misses.slice(), f = ctx.fails; mount(run.cur.g, run.cur.level); ctx.misses = m; ctx.fails = f; } });
     $('#btnTip').addEventListener('click', showTip);
+    buildCalc();
   }
 
   window.MA = { U: U, C: C, J: J, W: W, chapters: CHAPTERS, games: GAMES, register: function (g) { GAMES.push(g); },

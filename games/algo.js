@@ -36,7 +36,7 @@
     });
   }
   MA.register({
-    id: 'binaer', ch: 'algo', tags: ['muss'], name: 'Bit-Schalter', short: 'Dezimal ↔ Binär, auch mit Komma', par: 55,
+    id: 'binaer', ch: 'algo', tags: ['muss'], calc: true, name: 'Bit-Schalter', short: 'Dezimal ↔ Binär, auch mit Komma', par: 55,
     how: function (l) { return l === 3 ? 'Rechne Binärzahlen mit Nachkommastellen um.' : 'Schalte Bits ein oder tippe die Dezimalzahl.'; },
     tip: '<b>Stellenwerte (Basis 2):</b> … 128 64 32 16 8 4 2 1 , ½ ¼ ⅛<br><b>Binär → Dezimal:</b> Ziffern mit den Zweierpotenzen multiplizieren und addieren: 10011,101₂ = 16 + 2 + 1 + 0,5 + 0,125 = 19,625<br><b>Dezimal → Binär:</b> fortlaufend durch 2 teilen, Reste <b>von unten nach oben</b> lesen.<br><b>Nachkommateil:</b> fortlaufend mit 2 multiplizieren, die ganzzahligen Anteile <b>von oben nach unten</b> lesen.<br>Mit n Bit: 2ⁿ Zeichen. 1 Byte = 8 Bit = 256 Werte.',
     make: function (board, level, x) {
@@ -78,7 +78,7 @@
   /* =============== Hex-Tresor =============== */
   function hexField(host, label) { var r = U.el('div', 'numrow', '<span class="numlab">' + label + '</span><span class="nfwrap"></span>'); host.appendChild(r); var f = U.el('span', 'nf big wide'); r.lastChild.appendChild(f); return f; }
   MA.register({
-    id: 'hex', ch: 'algo', tags: ['muss'], name: 'Hex-Tresor', short: 'Hexadezimal ↔ Dezimal ↔ Binär', par: 60,
+    id: 'hex', ch: 'algo', tags: ['muss'], calc: true, name: 'Hex-Tresor', short: 'Hexadezimal ↔ Dezimal ↔ Binär', par: 60,
     how: 'Knacke den Tresor: Rechne zwischen Hex, Dezimal und Binär um.',
     tip: '<b>Hex-Ziffern:</b> 0–9, A=10, B=11, C=12, D=13, E=14, F=15<br><b>Stellenwerte:</b> 16² = 256, 16¹ = 16, 16⁰ = 1, 16⁻¹ = 1/16<br>AF3₁₆ = 10·256 + 15·16 + 3 = 2803<br><b>Dezimal → Hex:</b> durch 16 teilen, Reste von unten nach oben (745 = 2E9₁₆)<br><b>Nachkomma:</b> mit 16 multiplizieren: 0,90625 · 16 = 14,5 → E, 0,5 · 16 = 8 → 0,E8₁₆<br><b>Hex ↔ Binär:</b> jede Hexziffer = 4 Bit (Nibble): F = 1111, A = 1010, 7 = 0111',
     make: function (board, level, x) {
@@ -121,7 +121,7 @@
 
   /* =============== Rest-Leiter =============== */
   MA.register({
-    id: 'restleiter', ch: 'algo', tags: ['muss'], name: 'Rest-Leiter', short: 'Divisionsverfahren wie in der Klausur', par: 75,
+    id: 'restleiter', ch: 'algo', tags: ['muss'], calc: true, name: 'Rest-Leiter', short: 'Divisionsverfahren wie in der Klausur', par: 75,
     how: 'Fülle die Tabelle: Quotient und Rest in jeder Zeile, dann das Ergebnis von unten nach oben lesen.',
     tip: '<b>Divisionsverfahren:</b><br>Zahl ÷ Basis = Quotient, Rest<br>Quotient in die nächste Zeile übernehmen, bis der Quotient 0 ist.<br>Ergebnis: Reste <b>von unten nach oben</b> lesen.<br>109 ÷ 2 = 54 R1, 54 ÷ 2 = 27 R0, 27 ÷ 2 = 13 R1, 13 ÷ 2 = 6 R1, 6 ÷ 2 = 3 R0, 3 ÷ 2 = 1 R1, 1 ÷ 2 = 0 R1 → 1101101₂<br>Bei Basis 16: Reste 10–15 als A–F schreiben (745 → 2E9₁₆).',
     make: function (board, level, x) {

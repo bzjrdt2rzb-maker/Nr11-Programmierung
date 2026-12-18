@@ -5,7 +5,7 @@ Programmieren 1 (Java, erstes Semester) spielend lernen: 32 Minispiele zu allen 
 Spielen: <https://bzjrdt2rzb-maker.github.io/Nr11-Programmierung/>
 Teil der [Spielesammlung](https://bzjrdt2rzb-maker.github.io/Nr5-spielesammlung/).
 
-Läuft im Browser auf Handy, Tablet und Laptop: per Touch, Maus oder Tastatur.
+Läuft im Browser auf Handy, Tablet und Laptop: per Touch, Maus oder Tastatur. Bei den Umrechnungsaufgaben (Bit-Schalter, Hex-Tresor, Rest-Leiter) gibt es einen **Taschenrechner** mit `div` (ganzzahlig teilen), `mod` (Rest) und Potenzen.
 
 ## Modi
 

@@ -361,3 +361,40 @@ svg.umlrel text { fill: var(--muted); font: 600 12px var(--mono); }
   .vismat .tcell { min-width: 52px; }
   .mode-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Taschenrechner ---------- */
+#btnCalc.on { border-color: var(--accent-2); background: rgb(79 224 164 / 0.16); }
+.calc {
+  width: min(100% - 24px, 340px); margin: 0 auto var(--s4);
+  padding: var(--s3); border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #12213a, #0a1220);
+  border: 1px solid var(--edge-hi); box-shadow: var(--sh-2);
+}
+.calc[hidden] { display: none; }
+.calc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s2); padding-left: 4px; }
+.calc-head b { font-size: 0.95rem; }
+.calc-x { width: 36px; height: 36px; }
+.calc-disp {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+  padding: var(--s2) var(--s3); margin-bottom: var(--s3);
+  border-radius: var(--r-md); background: #050a12; border: 1px solid var(--code-edge);
+  font-family: var(--mono); overflow: hidden;
+}
+.calc-expr { min-height: 1.2em; font-size: 0.82rem; color: var(--faint); max-width: 100%; overflow-wrap: anywhere; text-align: right; }
+.calc-val { font-size: 1.7rem; font-weight: 700; color: #d1fae5; font-variant-numeric: tabular-nums; max-width: 100%; overflow-wrap: anywhere; text-align: right; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ckey {
+  min-height: 46px; border-radius: 12px; font: 700 1.05rem var(--mono); color: var(--text);
+  background: var(--glass-2); border: 1px solid var(--edge); cursor: pointer;
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.ckey:hover { background: var(--glass-3); }
+.ckey:active { transform: scale(0.96); }
+.ckey.fn { color: var(--muted); font-size: 0.95rem; }
+.ckey.op { color: var(--accent-1); background: rgb(79 224 164 / 0.1); }
+.ckey.eq { color: var(--accent-ink); background: linear-gradient(150deg, var(--accent-1), var(--accent-2)); border-color: transparent; }
+.ckey.wide { grid-column: span 2; }
+.calc-hint { margin: var(--s2) 4px 0; font-size: 0.74rem; line-height: 1.4; color: var(--faint); }
+@media (min-width: 1100px) {
+  .calc { position: fixed; right: 24px; bottom: 96px; z-index: 20; margin: 0; }
+}
