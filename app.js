@@ -1083,5 +1083,5 @@
   }
 
   window.MA = { U: U, C: C, J: J, W: W, chapters: CHAPTERS, games: GAMES, register: function (g) { GAMES.push(g); },
-    start: start, practice: practice, store: store, modes: MODES };
+    start: start, show: show, practice: practice, store: store, modes: MODES };
 })();
