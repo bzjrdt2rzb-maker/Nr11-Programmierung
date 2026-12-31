@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernzettel Programmieren 1</title>
+<style>
+@page { size: A4; margin: 16mm 16mm 18mm; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 178mm; font: 10.5pt/1.5 "Liberation Sans", Arial, Helvetica, "DejaVu Sans", sans-serif; color: #1a2230; }
+h1 { font-size: 24pt; line-height: 1.15; margin: 0 0 3mm; }
+h2 { font-size: 16pt; line-height: 1.2; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid #0e8f7e; }
+h2 small { font-size: 9.5pt; font-weight: 400; color: #5b6678; }
+h3 { font-size: 12pt; margin: 6mm 0 1.5mm; color: #0b6f62; }
+h1, h2, h3 { break-after: avoid; }
+p { margin: 0 0 2.5mm; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin: 0 0 1mm; break-inside: avoid; }
+section { break-before: page; }
+section.flow { break-before: auto; margin-top: 10mm; }
+code, pre { font-family: "JetBrains Mono", "Liberation Mono", Consolas, monospace; font-variant-ligatures: none; }
+code.ic { font-size: 0.88em; padding: 0 0.25em; border-radius: 3px; background: #eef2f6; }
+.codebox { margin: 0 0 3.5mm; padding: 2.5mm 3.5mm; border: 1px solid #d5dce5; border-radius: 2mm; background: #f6f8fa; break-inside: avoid; }
+pre { margin: 0; font-size: 8.6pt; line-height: 1.45; }
+.cl { display: block; white-space: pre-wrap; }
+.tk-k { color: #a3216f; } .tk-t { color: #1259a8; } .tk-s { color: #8a5300; } .tk-n { color: #b1470b; } .tk-c { color: #5b6678; } .tk-a { color: #6a3fc0; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 3.5mm; font-size: 9.3pt; line-height: 1.4; }
+th, td { padding: 1.4mm 2mm; text-align: left; vertical-align: top; border: 1px solid #d5dce5; }
+th { background: #e6f4f1; }
+tr, table { break-inside: avoid; }
+thead { display: table-header-group; }
+.toc { columns: 2; list-style: none; padding: 0; margin: 4mm 0 0; }
+.toc a { color: inherit; }
+.qs { list-style: none; padding: 0; }
+.qs li { display: flex; gap: 3mm; margin-bottom: 2.2mm; }
+.qs li > b { flex: none; width: 7mm; text-align: right; color: #0b6f62; }
+.qs p { margin: 0; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="../app.js"></script>
+<script src="inhalt.js"></script>
+<script src="lernzettel.js"></script>
+<script>
+/* Druckfassung: gleicher Inhalt wie in der App. Fragen und Antworten stehen getrennt, damit man sich abfragen kann. */
+(function () {
+  var L = window.MA.lern, n;
+  function list(field) {
+    n = 0;
+    return L.groups.map(function (g) {
+      return '<h3>' + g.title + '</h3><ol class="qs">' + g.qs.map(function (q) { return '<li><b>' + (++n) + '</b><div>' + q[field] + '</div></li>'; }).join('') + '</ol>';
+    }).join('');
+  }
+  var titles = L.pages.map(function (p) { return p.title; }).concat(['Beispielfragen zum Üben', 'Antworten zu den Beispielfragen']);
+  document.getElementById('out').innerHTML =
+    '<h1>Lernzettel Programmieren 1</h1><p>' + L.inline(L.intro) + '</p><ul class="toc">' + titles.map(function (t, i) { return '<li><a href="#s' + i + '">' + t + '</a></li>'; }).join('') + '</ul>' +
+    L.pages.map(function (p, i) { return '<section id="s' + i + '"' + (i === 0 || i === 7 ? ' class="flow"' : '') + '><h2>' + p.title + (p.folien ? ' <small>' + p.folien + '</small>' : '') + '</h2>' + p.html + '</section>'; }).join('') +
+    '<section id="s' + L.pages.length + '"><h2>Beispielfragen zum Üben</h2><p>Beantworte jede Frage erst laut oder schriftlich. Die Antworten stehen danach unter derselben Nummer.</p>' + list('q') + '</section>' +
+    '<section id="s' + (L.pages.length + 1) + '"><h2>Antworten zu den Beispielfragen</h2>' + list('a') + '</section>';
+})();
+</script>
+</body>
+</html>

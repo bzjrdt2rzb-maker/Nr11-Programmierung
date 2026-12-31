@@ -7,6 +7,12 @@ Teil der [Spielesammlung](https://bzjrdt2rzb-maker.github.io/Nr5-spielesammlung/
 
 Läuft im Browser auf Handy, Tablet und Laptop: per Touch, Maus oder Tastatur. Bei den Umrechnungsaufgaben (Bit-Schalter, Hex-Tresor, Rest-Leiter) gibt es einen **Taschenrechner** mit `div` (ganzzahlig teilen), `mod` (Rest) und Potenzen.
 
+## Lernzettel
+
+Der komplette Lernzettel zum Skript steckt in der App: erst der Stoff nach Kapiteln, dann Begriffspaare und Beispielfragen (als Liste oder Karteikarten). Dasselbe gibt es als [PDF](lernzettel/Lernzettel-Programmieren-1.pdf).
+
+Der Text steht nur in `lernzettel/inhalt.js`. Nach einer Änderung `lernzettel/druck.html` im Browser öffnen und als PDF speichern (A4), damit App und PDF gleich bleiben.
+
 ## Modi
 
 - **Klausur-Mix**: 10 Aufgaben aus allen Kapiteln, die schwerer werden
