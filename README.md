@@ -9,9 +9,9 @@ Läuft im Browser auf Handy, Tablet und Laptop: per Touch, Maus oder Tastatur. B
 
 ## Lernzettel
 
-Der komplette Lernzettel zum Skript steckt in der App: erst der Stoff nach Kapiteln, dann Begriffspaare und Beispielfragen (als Liste oder Karteikarten). Dasselbe gibt es als [PDF](lernzettel/Lernzettel-Programmieren-1.pdf).
+Der komplette Lernzettel zum Skript steckt in der App: erst der Stoff nach Kapiteln, dann Begriffspaare und Beispielfragen (als Liste oder Karteikarten) und Übungsaufgaben mit Lösungen. Dasselbe gibt es als [PDF](lernzettel/Lernzettel-Programmieren-1.pdf).
 
-Der Text steht nur in `lernzettel/inhalt.js`. Nach einer Änderung `lernzettel/druck.html` im Browser öffnen und als PDF speichern (A4), damit App und PDF gleich bleiben.
+Der Text steht nur in `lernzettel/inhalt.js`, die Aufgaben in `lernzettel/aufgaben.js`. Nach einer Änderung `lernzettel/druck.html` im Browser öffnen und als PDF speichern (A4), damit App und PDF gleich bleiben.
 
 ## Modi
 

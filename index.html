@@ -147,7 +147,7 @@
     <main>
       <section class="modes" aria-labelledby="h-lern">
         <h2 id="h-lern" class="sec-title">Lernzettel</h2>
-        <p class="note">Erst den Stoff lesen, dann mit den Beispielfragen lernen. Alles gibt es auch als PDF zum Ausdrucken.</p>
+        <p class="note">Erst den Stoff lesen, dann mit Beispielfragen und Aufgaben lernen. Alles gibt es auch als PDF zum Ausdrucken.</p>
         <div class="mode-grid">
           <button class="mode featured" type="button" data-lern="0" style="--c1:#9ff5c9;--c2:#16b6a0">
             <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span>
@@ -160,10 +160,16 @@
             <span class="m-sub"><b id="lzCount">0</b> Fragen mit Antworten, als Liste oder Karteikarten</span>
             <span class="best" id="lzKnown"></span>
           </button>
+          <button class="mode" type="button" data-lern="aufgaben" style="--c1:#c4b5fd;--c2:#7c3aed">
+            <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="m-name">Übungsaufgaben lösen</span>
+            <span class="m-sub"><b id="lzTasks">0</b> Aufgaben mit Lösungen: Code schreiben, Ausgabe vorhersagen, Fehler finden</span>
+            <span class="best" id="lzDone"></span>
+          </button>
           <a class="mode" href="lernzettel/Lernzettel-Programmieren-1.pdf" target="_blank" rel="noopener" style="--c1:#93c5fd;--c2:#2563eb">
             <span class="m-ico"><svg class="i" aria-hidden="true"><use href="#i-pdf"/></svg></span>
             <span class="m-name">Als PDF öffnen</span>
-            <span class="m-sub">Stoff und Beispielfragen zum Ausdrucken</span>
+            <span class="m-sub">Stoff, Beispielfragen und Aufgaben zum Ausdrucken</span>
           </a>
         </div>
       </section>
@@ -292,6 +298,7 @@
   <script src="games/git.js" defer></script>
   <script src="games/wissen.js" defer></script>
   <script src="lernzettel/inhalt.js" defer></script>
+  <script src="lernzettel/aufgaben.js" defer></script>
   <script src="lernzettel/lernzettel.js" defer></script>
   <script src="start.js" defer></script>
 </body>
