@@ -52,3 +52,19 @@ a.mode { text-decoration: none; }
 .learn .ic { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* Beim Lesen keine schwebenden Zeichen hinter dem Text */
 body:has(#learn:not([hidden])) .floaters { display: none; }
+
+/* Übungsaufgaben */
+.lz-out { margin: 0 0 var(--s4); padding: var(--s3) var(--s4); border: 1px dashed var(--edge-hi); border-radius: var(--r-md); }
+.lz-out small { color: var(--faint); }
+.lz-out pre { margin: 0; overflow-x: auto; font: 500 0.92rem/1.55 "JetBrains Mono", Consolas, monospace; color: var(--text); }
+.lz-task > summary small { display: block; color: var(--faint); font-size: 0.85rem; }
+.lz-task .lz-ok { flex: none; width: 20px; height: 20px; color: var(--ok); visibility: hidden; }
+.lz-task.done .lz-ok { visibility: visible; }
+.lz-task .lz-a p { margin: 0 0 var(--s3); }
+.lz-sol { margin: var(--s4) 0 var(--s2); border: 1px solid var(--edge); border-radius: var(--r-md); background: rgb(0 0 0 / 0.16); }
+.lz-sol > summary { color: var(--text); font-weight: 800; }
+.lz-sol > summary .i:first-child { flex: none; width: 20px; height: 20px; color: var(--accent-1); }
+.lz-q[open] .lz-sol:not([open]) .chev { transform: none; }
+.lz-sol > div { padding: 0 var(--s3) var(--s2); }
+.lz-done { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; color: var(--text); cursor: pointer; }
+.lz-done input { width: 22px; height: 22px; accent-color: var(--accent-2); }
